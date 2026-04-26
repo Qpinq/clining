@@ -1,0 +1,115 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model Order {
+  id              String   @id @default(uuid())
+  name            String
+  phone           String
+  email           String?
+  address         String?
+  date            String?
+  comment         String?
+  serviceType     String
+  propertyType    String
+  area            Float
+  cleaningType    String
+  extraServices   String   @default("[]")
+  frequency       String
+  totalPrice      Float
+  status          String   @default("new")
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+}
+
+model Service {
+  id          String   @id @default(uuid())
+  name        String
+  description String?
+  priceFrom   Float?
+  priceTo     Float?
+  pricePerM2  Float?
+  icon        String?
+  category    String
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Review {
+  id          String   @id @default(uuid())
+  name        String
+  text        String
+  rating      Int
+  image       String?
+  isPublished Boolean  @default(false)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Portfolio {
+  id           String   @id @default(uuid())
+  title        String
+  description  String?
+  beforeImage  String
+  afterImage   String
+  category     String
+  area         Float?
+  address      String?
+  cleaningType String?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model User {
+  id        String   @id @default(uuid())
+  email     String   @unique
+  password  String
+  role      String   @default("manager")
+  name      String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model CalculatorSetting {
+  id        String  @id @default(uuid())
+  key       String  @unique
+  value     Float
+}
+
+model ContactMessage {
+  id        String   @id @default(uuid())
+  name      String
+  email     String
+  message   String
+  createdAt DateTime @default(now())
+}
+
+model PageContent {
+  id        String   @id @default(uuid())
+  page      String
+  section   String
+  key       String
+  value     String   @default("")
+  type      String   @default("text")
+
+  @@unique([page, section, key])
+}
+
+model BlogPost {
+  id          String   @id @default(uuid())
+  title       String
+  slug        String   @unique
+  excerpt     String?
+  content     String
+  coverImage  String?
+  category    String
+  author      String?
+  isPublished Boolean  @default(false)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
